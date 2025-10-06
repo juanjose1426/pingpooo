@@ -1,0 +1,107 @@
+:root {
+  --neon-pink: #ff0099;
+  --neon-blue: #00ffff;
+  --dark-bg: #0a001a;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, var(--neon-pink) 0%, var(--dark-bg) 70%);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+}
+
+/* CONTENEDOR CENTRAL */
+.coming-container {
+  text-align: center;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.glow-text {
+  font-family: 'Anton', sans-serif;
+  font-size: 4rem;
+  color: var(--white);
+  text-shadow:
+    0 0 10px var(--neon-pink),
+    0 0 20px var(--neon-pink),
+    0 0 40px var(--neon-blue),
+    0 0 80px var(--neon-blue);
+  letter-spacing: 5px;
+  animation: flicker 3s infinite;
+}
+
+.sub-text {
+  font-size: 1.3rem;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 10px var(--neon-blue);
+  animation: pulse 2s infinite alternate;
+}
+
+/* ANIMACIÓN DE CARGA */
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  gap: 10px;
+}
+
+.loader span {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-pink);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.loader span:nth-child(2) { animation-delay: 0.1s; }
+.loader span:nth-child(3) { animation-delay: 0.2s; }
+.loader span:nth-child(4) { animation-delay: 0.3s; }
+.loader span:nth-child(5) { animation-delay: 0.4s; }
+
+footer {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-pink); }
+  to { text-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-blue); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-15px); opacity: 0.6; }
+}
